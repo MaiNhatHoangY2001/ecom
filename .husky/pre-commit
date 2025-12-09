@@ -1,0 +1,19 @@
+echo "🔍 Running pre-commit checks..."
+
+# Run linting
+echo "📋 Linting code..."
+npm run lint:check
+if [ $? -ne 0 ]; then
+  echo "❌ Linting failed. Please fix the issues before committing."
+  exit 1
+fi
+
+# Run tests
+echo "🧪 Running tests..."
+npm test -- --passWithNoTests --silent
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Please fix the issues before committing."
+  exit 1
+fi
+
+echo "✅ All pre-commit checks passed!"
